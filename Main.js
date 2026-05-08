@@ -19,7 +19,18 @@ voiceSelection.addEventListener("change",()=>{
 
 let textare = document.querySelector('.texta')
 
-document.querySelector('.Btn').addEventListener('click', () => {
-    speech.text = textare.value;
-    window.speechSynthesis.speak(speech);
+let Btn = document.querySelector('.Btn')
+Btn.addEventListener('click', () => {
+
+    if(window.speechSynthesis.speaking){
+        window.speechSynthesis.cancel();
+        Btn.innerHTML = `<i class="bi bi-play-fill"></i> Listen`;
+    } 
+    else {
+        if(textare.value.trim() !== ""){
+            speech.text = textare.value;
+            window.speechSynthesis.speak(speech);
+            Btn.innerHTML = `Stop Listening`;
+        }
+    }
 });
